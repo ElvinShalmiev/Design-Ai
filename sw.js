@@ -1,0 +1,6 @@
+const CACHE='gili-pocket-v1.2-flat';
+const ASSETS=["./", "./index.html", "./pocket.css", "./pocket.js", "./catalog.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./skill-brand-guardian.zip", "./skill-client-brief.zip", "./skill-creative-director.zip", "./skill-daily-brief.zip", "./skill-design-critic.zip", "./skill-feedback-manager.zip", "./skill-grid-builder.zip", "./skill-hebrew-qa.zip", "./skill-motion-planner.zip", "./skill-prepress-qa.zip", "./skill-presentation-story.zip", "./skill-research-prompts.zip", "./skill-resize-planner.zip", "./skill-smart-export.zip"];
+const urls=new Set(ASSETS.map(x=>new URL(x,self.registration.scope).href));
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('gili-pocket-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;let u=new URL(e.request.url);if(!urls.has(u.href))return;e.respondWith(caches.open(CACHE).then(async c=>{try{let r=await fetch(e.request);if(r.ok)await c.put(e.request,r.clone());return r}catch(err){let r=await c.match(e.request);if(r)return r;throw err}}))});
