@@ -27,7 +27,7 @@ class Handler(BaseHTTPRequestHandler):
    with LOCK: raw=current()
    return self.send(200,{'vault':json.loads(raw) if raw else None,'revision':rev(raw)})
   if self.path=='/catalog.js':return self.send(200,(ROOT/'catalog.js').read_bytes(),'text/javascript; charset=utf-8')
-  paths={'/':('desktop.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8')}
+  paths={'/':('desktop.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),'/theme.js':('theme.js','text/javascript; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8'),'/studio-ui.css':('studio-ui.css','text/css; charset=utf-8'),'/studio-ui.js':('studio-ui.js','text/javascript; charset=utf-8')}
   if self.path in paths:
    name,typ=paths[self.path];return self.send(200,(ROOT/name).read_bytes(),typ)
   if re.fullmatch(r'/skill-[a-z0-9-]+\.zip',self.path):

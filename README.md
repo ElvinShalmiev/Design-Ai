@@ -1,4 +1,4 @@
-# GILI / STUDIO — 1.1
+# GILI / STUDIO — 2.0 · Organic Studio
 
 מרחב עבודה אישי מקומי למעצבת גרפית + Pocket Edition, ספריית עזר ניידת נפרדת. רק ספריית העזר הסטטית מיועדת ל-GitHub Pages; אין להעלות מידע או גיבויים ארגוניים.
 
@@ -13,7 +13,7 @@
 
 ## סדר עבודה
 - לקוחות: שפת מותג, גרידים, קהל והעדפות. פרויקט: בריף, דדליין, סטטוס, נתיב מקור, משימות, תיקונים, קבצים ו-QA.
-- קבצים: עד 10MB לקובץ, 20MB לכל הכספת. קבצים נשמרים כעותק מוצפן, ולא משנים את המקור. PSD/AI/INDD כבדים נשארים בכונן החברה. אין תצוגה מקדימה או עריכה של קבצים בתוך הסטודיו.
+- קבצים: עד 10MB לקובץ, 20MB לכל הכספת. קבצים נשמרים כעותק מוצפן, ולא משנים את המקור. PSD/AI/INDD כבדים נשארים בכונן החברה. תמונות PNG/JPG/WebP/GIF ניתנות לתצוגה בלשונית Moodboard. אין עריכת קבצים בתוך הסטודיו.
 - Claude Studio: בניית פרומפט מתוך פרויקט וה-Skill, עריכה ידנית, העתקה, פתיחת Claude. לאחר אישור מדיניות החברה אפשר להעלות שם ידנית קבצים שהורדת מהסטודיו. אין צירוף אוטומטי לקבצים או לנתיבי רשת.
 - 24 Skills ויכולות: 14 חבילות אישיות להורדה ישירה, 6 דוגמאות רשמיות עם קישור מדויק והורדת מאגר Anthropic, ו-4 יכולות מסמכים מובנות. הורדה ישירה מתוך ספריית Skills, הוראות התקנה ודוגמת שימוש. אלו Skills מבוססי הוראות, לא מנועי Adobe. מדריך רשמי: https://support.claude.com/en/articles/12512180-use-skills-in-claude
 - הגדרות: מדידת חיסכון בזמן, גיבוי מוצפן, שחזור והחלפת סיסמה. שחזור מחליף את כל הכספת ומשתמש בסיסמת הגיבוי.
@@ -46,3 +46,14 @@ Claude Pro אינו כולל API; חיוב נפרד. אפשר להשתמש במ�
 
 ## Flat edition
 כל קובצי ההפצה נמצאים בשורש הארכיון, ללא תיקיות משנה. אין לחלץ את קובצי `skill-*.zip` לפני העלאתם ל-Claude; המבנה הפנימי שלהם נדרש להתקנה. יישום Windows יוצר את תיקיית הנתונים הפרטית שלו מחוץ למאגר בעת ההפעלה.
+
+## חדש בגרסה 2.0
+- ממשק Organic Studio, מצב בהיר/כהה, תנועה עדינה עם כיבוד prefers-reduced-motion, ניווט תחתון בנייד, כרטיסי מדדים, אזור Claude, גרירה ושחרור מקומיים ולוח תמונות.
+- עיצוב בהשראת OriginKit ו-SmoothUI; מימוש עצמאי ב-CSS/JavaScript, ללא React, WebGL או תלות חיצונית.
+- עדכון: העתיקו את כל קבצי השחרור לתיקיית התוכנה הקיימת לאחר גיבוי הכספת. הנתונים נשארים באותו נתיב. באתר Pages החליפו את כל הקבצים בשורש. אין להעלות נתוני עבודה, גיבויים, מפתחות או סיסמאות אישיות.
+- Pocket ציבורי ומיועד למדריכים בלבד. Desktop פועל דרך START-GILI.bat בלבד; אינו נפתח כיישום עובד ב-GitHub Pages.
+
+
+## V2.1 · Studio Identity
+
+כל קובצי הפרויקט בשורש. קבצים חדשים: `studio-ui.js`, `studio-ui.css`. יש להחליף גם את `server.py` ו-`sw.js`. אין CDN, אין בקשת רשת לצורך תצוגת סמלים. גופנים מקומיים בלבד: Heebo (אם מותקן), Noto Sans Hebrew, Segoe UI, Arial; כותרות אנגלית אמנותיות Georgia. אין קובצי גופנים בחבילה. קישורי כלי Adobe מובילים למדריכי עזרה; שרת ומערכת פנימית מסומנים בלבד. Claude, Pinterest, Behance, Dribbble: vector marks from Simple Icons (https://github.com/simple-icons/simple-icons, CC0 for icon data; respective trademarks remain with owners). Other tool marks are custom identifiers, not official brand logos. UI animation independently implemented, inspired by OriginKit Ribbon Glow and SmoothUI Animated Tabs/Expandable Cards, no external component packages. Reduced motion supported.
